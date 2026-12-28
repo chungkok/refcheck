@@ -220,7 +220,15 @@ def build_outputs(extraction, refs, results, decisions, client, outdir, stem,
         write_html(rep, paths["html"])
         result["report"] = rep
 
-    paths["zip"] = outdir / f"{stem}_refcheck.zip"
+    if getattr(client, "audit", None) is not None:
+        from .sentsheet import write_sent_sheet
+        paths["sent"] = outdir / f"{stem}_what_was_sent.html"
+        paths["sent_csv"] = outdir / f"{stem}_what_was_sent.csv"
+        result["sent_summary"] = write_sent_sheet(
+            client.audit, paths["sent"], csv_path=paths["sent_csv"],
+            input_name=(report_meta or {}).get("input_name", ""), started=(report_meta or {}).get("started", ""))
+
+    paths["zip"] = outdir / f"{stem}_refguardian.zip"
     with zipfile.ZipFile(paths["zip"], "w", zipfile.ZIP_DEFLATED) as z:
         for k, p in paths.items():
             if k != "zip" and Path(p).exists():

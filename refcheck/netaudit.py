@@ -1,4 +1,4 @@
-"""Local record of every request RefCheck makes to NCBI, and a disk cache.
+"""Local record of every request RefGuardian makes to NCBI, and a disk cache.
 
 The audit lists exactly which fields left the computer, so the user can see that
 only bibliographic search terms (never manuscript text) are transmitted. It is

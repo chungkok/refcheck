@@ -1,0 +1,17 @@
+References
+
+1. International Myeloma Working Group. Criteria for the classification of monoclonal gammopathies, multiple myeloma and related disorders: a report of the International Myeloma Working Group. Br J Haematol. 2003;121(5):749-57.
+2. Okonkwo B, Ferreira L, Lindahl S. Machine learning prediction of cytogenetic risk from serum protein electrophoresis in newly diagnosed myeloma. J Hematol Precis Med. 2024;3(2):55-63.
+3. Chen Y, Marino G, Haddad R, Ostrowski P. Clonal evolution of t(4;14) multiple myeloma under bortezomib pressure: a longitudinal single cell study. Blood. 2021;138(12):1045-56.
+4. Kumar S, Paiva B, Anderson KC, Durie B, Landgren O, Moreau P, et al. International Myeloma Working Group consensus criteria for response and minimal residual disease assessment in multiple myeloma. Lancet Oncol. 2016;17(8):e328-46.
+5. Ivanova N, Brennan T, Sato K. Minimal residual disease negativity as a surrogate for overall survival after CAR T cell therapy in myeloma. Leukemia. 2020;34(5):1210-9. doi:10.1016/S1470-2045(16)30206-6
+6. Delgado R, Whitfield J, Nakamura H. Serum free light chain ratio as an independent staging variable in multiple myeloma. Haematologica. 2019;104(8):1601-9. PMID: 15809451
+7. Moreau P, Kaiser M, Hassan A. Circulating plasma cells refine the Revised International Staging System. J Clin Oncol. 2018;36(20):2041-8. doi:10.1200/JCO.2015.61.2267. PMID: 9500320
+8. Greipp PR, San Miguel J, Durie BG, Crowley JJ, Barlogie B, Bladé J, et al. International prognostic index for multiple myeloma based on cytogenetics and lactate dehydrogenase. J Clin Oncol. 2005;23(15):3412-20.
+9. Moreau P, Kaiser M, Hassan A, Ferreira L, Brennan T, Ivanova N, et al. Second revision of the International Staging System (R2-ISS) for overall survival in multiple myeloma: a European Myeloma Network (EMN) report within the HARMONY project. J Clin Oncol. 2022;40(29):3406-18.
+10. Rajkumar SV, Dimopoulos MA, Palumbo A, et al. International Myeloma Working Group updated criteria for the diagnosis of multiple myeloma. J Clin Oncol. 2015;33(26):2863-9.
+11. Haddad R, Okonkwo B. Daratumumab based quadruplet induction in transplant ineligible myeloma: a pooled analysis. Blood Adv. 2023;7(18):5512-21. doi:10.5555/rc.example.2023.0417
+12. Sato K, Benedetti L, Oyelaran T. Daratumumab retreatment in relapsed multiple myeloma: a multicentre cohort study. Br J Haematol. 2022;198(4):702-11. PMID: 49999999
+13. Palumbo A, Avet-Loiseau H, Oliva S, Lokhorst HM, Goldschmidt H, Rosinol L, et al. Revised International Staging System for multiple myeloma: a report from International Myeloma Working Group. J Clin Oncol. 2015;33(26):2863-9.
+14. Rossi F, et al. Lenalidomide maintenance and second primary malignancies. 2019.
+15. Lindgren E, Prakash R, Marino G. Bispecific antibodies in relapsed and refractory multiple myeloma: a systematic review and meta-analysis of 42 trials. Lancet Haematol. 2024;11(3):e201-e214.

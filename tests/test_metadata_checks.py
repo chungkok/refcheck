@@ -202,7 +202,7 @@ def test_accented_initials_from_pubmed_are_initials():
 
 
 def test_a_comment_or_letter_can_be_matched_automatically():
-    """Live run: PubMed types a correspondence letter (PMID 23411466) as Letter and Comment; RefCheck
+    """Live run: PubMed types a correspondence letter (PMID 23411466) as Letter and Comment; RefGuardian
     treated Comment as a notice and never accepted it."""
     from refcheck.config import Settings
     from refcheck.pubmed import decide

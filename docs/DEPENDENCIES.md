@@ -1,6 +1,6 @@
 # Dependency and licence inventory
 
-RefCheck itself is Apache 2.0 (`LICENSE`). Versions are those in `requirements-lock.txt`;
+RefGuardian itself is Apache 2.0 (`LICENSE`). Versions are those in `requirements-lock.txt`;
 licences as declared in each package's metadata on 21 November 2026.
 
 | Package | Version | Licence | Used for |

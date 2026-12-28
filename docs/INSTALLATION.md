@@ -1,16 +1,35 @@
 # Installation
 
-RefCheck needs Python 3.10 or newer. Tests run on Python 3.13 in development; CI runs 3.10 and 3.13
+RefGuardian needs Python 3.10 or newer. Tests run on Python 3.13 in development; CI runs 3.10 and 3.13
 on Windows, macOS and Linux.
 
-## Windows
+## One click program (no Python needed)
+
+Ready built programs for Windows, macOS and Linux are made by the *Desktop builds* workflow
+(`.github/workflows/desktop.yml`), when it is started by hand or a version tag is pushed. Each
+build is tested by starting it and checking that it answers. Download the file for your system
+from the workflow run or the release:
+
+* **Windows:** unzip `RefGuardian-Windows.zip`, open the `RefGuardian` folder, double click `RefGuardian.exe`.
+* **macOS:** unzip `RefGuardian-macOS.zip`, then right click `RefGuardian.app` and choose *Open* the first time.
+* **Linux:** unpack `RefGuardian-Linux.tar.gz` and run `RefGuardian/RefGuardian`.
+
+A small window shows that RefGuardian is running, and the browser opens at `http://127.0.0.1:8501`
+(or the next free port). The app is reachable from this computer only. Close the window to stop it.
+
+The programs are not signed with a paid code signing certificate. Windows SmartScreen may say the
+publisher is unknown (*More info*, then *Run anyway*), and macOS asks for the right click *Open* the
+first time. To build a program yourself on the system it is for: `desktop\build_windows.bat` on
+Windows, `desktop/build.sh` on macOS or Linux (Python is needed on the build machine only).
+
+## Windows (from source)
 
 1. Install Python from python.org (tick *Add python.exe to PATH*).
 2. Download or clone the repository, open the folder, double click `run_app.bat`.
    It creates a private environment in `.venv` on first run, installs the pinned dependencies and
    opens http://localhost:8501.
 
-## macOS and Linux
+## macOS and Linux (from source)
 
 ```
 git clone https://github.com/chungkok/refcheck
@@ -33,9 +52,9 @@ streamlit run app.py
 
 | Component | For | Install |
 |---|---|---|
-| LibreOffice | `.doc`, `.odt` and better `.rtf` input | libreoffice.org; RefCheck finds `soffice` on the PATH |
+| LibreOffice | `.doc`, `.odt` and better `.rtf` input | libreoffice.org; RefGuardian finds `soffice` on the PATH |
 | GROBID | alternative PDF reference extraction | run a current GROBID release locally, for example with its official Docker image published on `127.0.0.1:8070`, then `--grobid http://localhost:8070` on the command line |
-| defusedxml | extra hardening of XML parsing | `pip install defusedxml` (RefCheck already refuses DTDs without it) |
+| defusedxml | extra hardening of XML parsing | `pip install defusedxml` (RefGuardian already refuses DTDs without it) |
 | NCBI API key | about three times faster searching | create one in your NCBI account settings; enter it in the app or set `NCBI_API_KEY` |
 
 ## Docker

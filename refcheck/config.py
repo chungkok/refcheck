@@ -6,7 +6,7 @@ Values come from, in increasing priority:
     3. individual environment variables (REFCHECK_AUTO_SCORE and so on)
 
 The matching thresholds are a *score*, not a probability. The defaults are the
-hand chosen values of RefCheck 1.x and are marked ``threshold_source =
+hand chosen values of RefGuardian 1.x and are marked ``threshold_source =
 "provisional"`` until replaced by thresholds fitted on a labelled benchmark.
 """
 
@@ -49,7 +49,7 @@ class Settings:
     auto_score: float = 86
     review_score: float = 70
     min_gap: float = 5
-    threshold_source: str = "provisional (RefCheck 1.x hand chosen values, not calibrated)"
+    threshold_source: str = "provisional (RefGuardian 1.x hand chosen values, not calibrated)"
     cache_path: str = field(default_factory=default_cache_path)   # "" disables the disk cache
     cache_ttl_days: float = 30
     offline: bool = False            # True: answer only from the local cache
@@ -64,7 +64,7 @@ class Settings:
     retraction_watch_csv: str = ""
     # Where the "retractionwatch" source keeps the copy it updates each run ('' = cache folder)
     retraction_watch_dir: str = ""
-    # Candidate scoring: "points" (hand set, RefCheck 1.x) or "evidence" (likelihood ratio
+    # Candidate scoring: "points" (hand set, RefGuardian 1.x) or "evidence" (likelihood ratio
     # weights, prior and calibration fitted from labelled data, read from a weights file).
     # Evidence scoring thresholds are probabilities and come from the weights file.
     scoring: str = "points"

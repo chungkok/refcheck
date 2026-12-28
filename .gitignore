@@ -10,3 +10,6 @@ venv/
 htmlcov/
 *.sqlite
 .streamlit/secrets.toml
+.build-venv/
+RefGuardian-*.zip
+RefGuardian-*.tar.gz

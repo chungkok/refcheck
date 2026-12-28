@@ -94,7 +94,7 @@ def _unaccepted_pmid(ref, hits, records):
                          "PubMed efetch")], []
     o = records.get(ref["pmid_hint"], {})
     return [_finding("pmid_mismatch", "major", f"written PMID {ref['pmid_hint']} was not accepted"
-                     + (f": it is '{o.get('title', '')[:90]}'" if o else ""), "RefCheck matching")], ["PMID_MISMATCH"]
+                     + (f": it is '{o.get('title', '')[:90]}'" if o else ""), "RefGuardian matching")], ["PMID_MISMATCH"]
 
 
 def missing_fields(ref):
@@ -368,7 +368,7 @@ def classify_reference(ref: Dict[str, Any], match: Dict[str, Any], pmid: str, de
                                          f"the cited work is PMID {pmid}", "PubMed efetch of the written PMID"))
             else:
                 findings.append(_finding("pmid_mismatch", "major", f"written PMID {hint} differs from PMID {pmid}",
-                                         "RefCheck matching"))
+                                         "RefGuardian matching"))
                 statuses.append("PMID_MISMATCH")
         gaps = missing_fields(ref)
         if gaps:
@@ -402,7 +402,7 @@ def classify_reference(ref: Dict[str, Any], match: Dict[str, Any], pmid: str, de
             statuses.append("UNRESOLVED")
             findings.append(_finding("candidate_not_confirmed", "info",
                                      f"best candidate PMID {b.get('pmid')} (score {b.get('score')}); "
-                                     + "; ".join(match.get("abstain") or []), "RefCheck matching"))
+                                     + "; ".join(match.get("abstain") or []), "RefGuardian matching"))
             kind, why = source_type(ref)
             if kind == "incomplete":
                 findings.append(_finding("reference_incomplete", "major", why + "; the candidate cannot be confirmed",
@@ -467,7 +467,7 @@ def classify_reference(ref: Dict[str, Any], match: Dict[str, Any], pmid: str, de
         findings.append(_finding("doi_other_work_cited_not_found", "major",
                                  f"the DOI belongs to another work and the cited work was not found in {where}. "
                                  "Ask the authors for the correct identifier or a copy of the work.",
-                                 "RefCheck: DOI owner comparison and search of each source"))
+                                 "RefGuardian: DOI owner comparison and search of each source"))
 
     strong = ("PMID_MISMATCH", "DUPLICATE", "DOI_MISMATCH", "RETRACTED", "EXPRESSION_OF_CONCERN")
     if matched or any(s in statuses for s in strong):
@@ -566,7 +566,7 @@ def external_findings(ref, rec, ev, jev, statuses):
                                             for x in ev["searched_elsewhere"]])
             sev = "major" if "NOT_FOUND_IN_PUBMED" in st else "info"
             out.append(_finding("not_found_in_any_source", sev, f"no matching work in {names}",
-                                "RefCheck search of each source"))
+                                "RefGuardian search of each source"))
         elif wd_ours and ev.get("crossref_written_doi"):
             st = ["NON_PUBMED_SOURCE" if x == "NOT_FOUND_IN_PUBMED" else x for x in st]
         pre = [d for w in xrefs for d in w.get("preprint_of", [])]

@@ -2,7 +2,7 @@
 
 ```mermaid
 flowchart LR
-    subgraph Computer["Computer running RefCheck"]
+    subgraph Computer["Computer running RefGuardian"]
         direction TB
         F[Uploaded file] -->|session memory| W1["workspace()<br/>temporary folder<br/>removed after the step"]
         W1 --> P[Parsed references<br/>session memory]
@@ -38,7 +38,7 @@ flowchart LR
 | 10 | `doaj.org/api/search/journals/issn:{issn}` (optional) | once per valid ISSN | the ISSN |
 | 11 | `api.unpaywall.org/v2/{doi}` (optional) | each DOI | the DOI, `email` |
 
-No other outbound requests are made by RefCheck. Streamlit's usage statistics are off. Every
+No other outbound requests are made by RefGuardian. Streamlit's usage statistics are off. Every
 request, with its destination host, is in the network audit (`network.requests[].host`) and counted
 per destination in `network.summary.by_destination`. Secondary source answers are cached in the
 same local SQLite file as PubMed answers.

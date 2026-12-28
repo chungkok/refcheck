@@ -1,8 +1,8 @@
-# RefCheck
+# RefGuardian
 
 Bibliographic integrity checking and citation reconciliation for biomedical manuscripts.
 
-RefCheck extracts the reference list from a manuscript, identifies each reference in PubMed,
+RefGuardian extracts the reference list from a manuscript, identifies each reference in PubMed,
 reports whether its details are correct (wrong DOI or PMID, wrong year or pages, duplicates,
 retracted or corrected papers), audits the numbered citations in the text against the list, and
 prepares an EndNote library plus a Word copy whose citations EndNote can take over. It runs on your
@@ -11,15 +11,20 @@ optional secondary sources you choose (Crossref, OpenAlex, doi.org, NLM Catalog,
 
 <p align="center">
   <a href="https://refcheck.streamlit.app/">
-    <img src="https://img.shields.io/badge/Live_demo-refcheck.streamlit.app-brightgreen?style=for-the-badge" alt="RefCheck live demo">
+    <img src="https://img.shields.io/badge/Live_demo-refcheck.streamlit.app-brightgreen?style=for-the-badge" alt="RefGuardian live demo">
   </a>
 </p>
 
 > **The live demo runs on a remote server.** Files you upload there leave your computer. Use it
-> with published papers or test files. For unpublished manuscripts, install RefCheck locally.
+> with published papers or test files. For unpublished manuscripts, install RefGuardian locally.
 > See [docs/PRIVACY.md](docs/PRIVACY.md).
 
+> **Name.** RefGuardian was called RefCheck during development, and the Python package and settings keep that name (`refcheck`, `REFCHECK_*`, cache folder `refcheck`). RefGuardian is not related to RefChecker, a separate tool for computer science papers.
+
 ## Start
+
+No Python? Download the one click program for Windows, macOS or Linux (see
+[docs/INSTALLATION.md](docs/INSTALLATION.md#one-click-program-no-python-needed)). With Python:
 
 ```
 run_app.bat            (Windows: double click)
@@ -30,6 +35,11 @@ The first run creates a private Python environment with the tested versions and 
 http://localhost:8501. Enter your email in the sidebar (NCBI asks every tool for a contact
 address). An NCBI API key is optional and makes searching about three times faster.
 More options, Docker and institutional hosting: [docs/INSTALLATION.md](docs/INSTALLATION.md).
+
+To see what the results look like before using your own file, choose an example under *Upload* and
+click *Load example*. The example is a short fictional manuscript citing real papers, picked to show
+each kind of result. It runs from PubMed answers recorded in `examples/`, so it needs no email and
+sends nothing over the network. Its results are those of the recording date.
 
 Command line, same engine:
 
@@ -54,7 +64,7 @@ User guide: [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
 
 ## Status
 
-RefCheck 2.0 is in development on the `refcheck-2.0` branch. The functions above are implemented
+RefGuardian 2.0 is in development on the `refcheck-2.0` branch. The functions above are implemented
 and covered by offline tests. **Their accuracy has not yet been measured on an independent
 benchmark**, and the matching thresholds are provisional values, not calibrated probabilities.
 The benchmarks, validation scripts and stress test manuscripts are kept in a separate validation
@@ -69,7 +79,7 @@ the feature by feature status (implemented, partial, planned) are in
 | [ARCHITECTURE](docs/ARCHITECTURE.md) | modules, diagrams, design decisions, feature status |
 | [ALGORITHM_SPECIFICATION](docs/ALGORITHM_SPECIFICATION.md) | every rule, weight and threshold |
 | [PRIVACY](docs/PRIVACY.md), [DATA_FLOW](docs/DATA_FLOW.md) | what leaves the computer, what is stored and for how long |
-| [INSTALLATION](docs/INSTALLATION.md), [USER_GUIDE](docs/USER_GUIDE.md) | running and using RefCheck |
+| [INSTALLATION](docs/INSTALLATION.md), [USER_GUIDE](docs/USER_GUIDE.md) | running and using RefGuardian |
 | [DEPENDENCIES](docs/DEPENDENCIES.md), [CHANGELOG](CHANGELOG.md) | licences, security status, changes |
 
 ## Tests

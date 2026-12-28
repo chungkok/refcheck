@@ -12,7 +12,7 @@
 1. **Upload** a Word manuscript (best: citations can be audited and converted), or a PDF, text
    file, CSV, TSV or Excel reference list, a BibTeX `.bib` file, a compiled `.bbl` or a `.tex`
    file with a `thebibliography` section. BibTeX entries are numbered in file order.
-2. **Parsed references.** The *parse check* column flags fields RefCheck is unsure of or could not
+2. **Parsed references.** The *parse check* column flags fields RefGuardian is unsure of or could not
    find. Correct any cell before searching. Edits are used for the search.
 3. **Check against PubMed.** Each reference is searched with its own fields only.
 4. **Review the matches.**
@@ -23,13 +23,13 @@
    * *All references (table)* lets you search, filter by integrity status, sort, edit PMIDs and
      tick checked. *Accept all yellow suggestions* fills every REVIEW row at once.
    * *Undo last decision* reverses your last change (up to 50 steps).
-   * When RefCheck declines to accept a candidate automatically it says why (for example *first
+   * When RefGuardian declines to accept a candidate automatically it says why (for example *first
      author differs*).
 5. **Build files.** The secondary sources ticked under *Extra checks after PubMed* in the
    sidebar are consulted now (see below). Integrity counts, the citation audit, warnings and
    downloads appear.
 6. **Check the result after EndNote** (Word only, optional). Upload the document after EndNote has
-   updated it. RefCheck confirms that every converted citation is now a live EndNote citation to
+   updated it. RefGuardian confirms that every converted citation is now a live EndNote citation to
    the right reference.
 
 ## What the statuses mean
@@ -39,7 +39,7 @@
 | Status | Meaning |
 |---|---|
 | matched | one PubMed record clearly fits and nothing conflicts |
-| check | a candidate exists but RefCheck abstained or the evidence was not strong enough |
+| check | a candidate exists but RefGuardian abstained or the evidence was not strong enough |
 | no match | no PubMed record came close |
 | error | the search could not be completed (network or NCBI problem) |
 | manual | you chose or typed the PMID |
@@ -86,13 +86,13 @@ about 23:00 UTC). If it equals your local copy, nothing is downloaded. If GitLab
 version, the whole file is downloaded, checked against
 the advertised checksum, the expected columns and the previous row count, and only then
 replaces the copy. If GitLab cannot be reached, or offline mode is on, the last copy is used and
-the report says when it was downloaded. The copy lives in the RefCheck cache folder; choose
+the report says when it was downloaded. The copy lives in the RefGuardian cache folder; choose
 another with `--rw-dir` or `REFCHECK_RW_DIR`. To use your own file instead (for example a git
 clone you update yourself), give its path in the sidebar, with `--rw-csv` or `REFCHECK_RW_CSV`:
 it is then used as is and never updated. The JSON and HTML reports record the dataset version
 used (record count, download time, checksum).
 A source that cannot be reached is reported in the warnings: its checks are missing, not passed.
-**When the DOI belongs to another paper.** RefCheck looks the DOI up on its own and compares the
+**When the DOI belongs to another paper.** RefGuardian looks the DOI up on its own and compares the
 paper it belongs to with the one cited (title, first author, year, journal). A preprint or
 published version of the same work, a correction notice for it, or a reworded title is reported
 as a warning, not as DOI_MISMATCH. A one or two character typo is reported with the DOI that was
@@ -104,7 +104,7 @@ grey literature, older books and many reports are in none of them.
 
 ## Citation audit (Word)
 
-RefCheck finds citations as `[1,2]`, superscript numbers, `(1,2)` (option) and numbers attached
+RefGuardian finds citations as `[1,2]`, superscript numbers, `(1,2)` (option) and numbers attached
 to words such as `diagnosis1,2.` (option, preset when it is the document's main form), in body
 text, tables, figure legends, footnotes and endnotes. Gene and genome names (TP53, IDH1, CNS5,
 hg19, chr17), exponents and units are never converted. Numbers attached to *grade, stage, figure*
@@ -128,7 +128,7 @@ mixed citation styles.
    Until then each `{Author, Year #Record}` is ordinary text.
 4. Save, then use step 6 in the app (or `--roundtrip` on the command line) to confirm the result.
 
-RefCheck does not change your EndNote library or run EndNote.
+RefGuardian does not change your EndNote library or run EndNote.
 
 ## Reports
 

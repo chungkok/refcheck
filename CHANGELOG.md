@@ -6,6 +6,18 @@ not part of this repository.
 
 ## 2.0.0.dev0 (unreleased, 21 November 2026)
 
+- Renamed: RefCheck is now **RefGuardian**, to avoid confusion with RefChecker, an unrelated tool for computer science papers. Everything users see changed: app, reports, "what was sent" sheet, output zip (`*_refguardian.zip`), desktop program, documentation, and the tool name sent to NCBI (`refguardian`). The Python package, settings and cache folder keep the name `refcheck`, so the frozen validation code (tag v2.0.0-frozen) and its checksum are unchanged. Entries below this one use the old name.
+
+- Added: a "what was sent" sheet with every run (`*_what_was_sent.html` and `.csv`, also in the zip and the app's downloads). One page listing each request that went over the network, by destination, with the values sent (contact email and API key left out) and what is never sent. Code in refcheck/sentsheet.py, tests in tests/test_sentsheet.py.
+- Added: one click desktop programs (no Python needed). desktop/launcher.py starts the app on 127.0.0.1 and opens the browser. desktop/refcheck.spec is the PyInstaller recipe, desktop/build_windows.bat and desktop/build.sh build on each system, and .github/workflows/desktop.yml builds, tests and packages Windows, macOS and Linux versions when started by hand or on a version tag. The Linux build was tested here (example loaded, checked and files built). The Windows and macOS builds run only on GitHub and have not been run yet. The programs are unsigned.
+- Added: a third example, a reference list written by a language model (3 correct, 12 invented or corrupted). It is offered once `examples/make_examples.py --record` has recorded it.
+
+- Added: "Try an example" in the app. Two examples (a Word manuscript with citations and the same list as plain text) show every main result: verified, corrected, retracted, metadata error, DOI mismatch, duplicate, not found in PubMed and non PubMed source. They run offline from PubMed answers recorded on 12 December 2026 (examples/example_responses.json, made with examples/make_examples.py --record), so no email is needed and nothing is sent. Extra checks in the example are limited to Crossref, doi.org and the NLM Catalog. Code in refcheck/examples.py, tests in tests/test_examples.py.
+
+- Dropped: the experimental citation relevance and correctness screen (commits 0b27ee1 and 5ce622d) was reverted. On two manuscripts it caught most citations pointing to a paper on another topic, but not wrong citations among references on one subject, and it could not judge support. RefCheck stays a reference checker. The code remains in the history.
+
+- Validation (step 10): threshold_sweep.py varies auto_score, review_score and min_gap one at a time on the candidates a run recorded and reports right and wrong automatic matches, coverage and review burden; compare_weights.py puts the hand set points next to the fitted Fellegi and Sunter weights with order and rank agreement. Both are for justifying the hand set points in the paper. Tests in tests/test_threshold_sweep.py.
+
 - Known limit (not fixed): in the Word copy of a letter written by a program other than Word (docx.js), EndNote's Cite While You Write tab was greyed out, although the copy opened normally and the EndNote round trip succeeded once its content was in a Word made document. Adding the parts and settings Word writes did not help (tested in Word, 23 November 2026), so no change was kept. Workaround: copy the whole text into a new Word document, or open the copy in Word and use Save As. The round trip on that letter was OK (15 of 15 citations live EndNote citations to the expected references).
 
 - Found by two real manuscripts run live (93 references from a PDF, 14 from a Word letter):

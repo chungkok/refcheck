@@ -1,4 +1,4 @@
-# Exact versions RefCheck 2.0.0.dev0 was tested with (Python 3.13, 21 Nov 2026).
+# Exact versions RefGuardian 2.0.0.dev0 was tested with (Python 3.13, 21 Nov 2026).
 streamlit==1.67.0
 pandas==3.0.5
 numpy==2.5.3

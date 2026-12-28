@@ -126,7 +126,7 @@ def check_docx_limits(path, max_mb=MAX_DOCX_UNPACKED_MB, max_paragraphs=MAX_DOCX
             total = sum(i.file_size for i in z.infolist())
             if total > max_mb * 1024 * 1024:
                 raise ValueError(f"This Word file unpacks to {total // (1024 * 1024)} MB, more than the "
-                                 f"{max_mb} MB RefCheck reads. Save a copy without embedded media and try again.")
+                                 f"{max_mb} MB RefGuardian reads. Save a copy without embedded media and try again.")
             n = 0
             with z.open("word/document.xml") as fh:
                 tail = b""
@@ -137,7 +137,7 @@ def check_docx_limits(path, max_mb=MAX_DOCX_UNPACKED_MB, max_paragraphs=MAX_DOCX
                     n -= tail.count(b"<w:p>") + tail.count(b"<w:p ") + tail.count(b"<w:p/>")
                 n += tail.count(b"<w:p>") + tail.count(b"<w:p ") + tail.count(b"<w:p/>")
             if n > max_paragraphs:
-                raise ValueError(f"This Word file has {n} paragraphs, more than the {max_paragraphs} RefCheck "
+                raise ValueError(f"This Word file has {n} paragraphs, more than the {max_paragraphs} RefGuardian "
                                  "reads. Copy the reference list into a new document and check that instead.")
     except (zipfile.BadZipFile, KeyError) as e:
         raise ValueError(f"This is not a readable Word (.docx) file ({type(e).__name__}).") from e
@@ -945,7 +945,7 @@ def find_reference_list(lines, heading=None):
                     others.append((h, items))
         if others:
             warnings.append(
-                f"This document has {len(others) + 1} reference lists (one per chapter?). RefCheck checked "
+                f"This document has {len(others) + 1} reference lists (one per chapter?). RefGuardian checked "
                 f"the one with {len(best)} references and converted only the citations between it and the "
                 "list before it. Check each chapter as a file of its own.")
             before = [it["para_end"] for h, items in others if h < best_h for it in items

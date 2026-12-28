@@ -1,4 +1,4 @@
-"""RefCheck: verify a manuscript's references against PubMed, audit its citations, and
+"""RefGuardian: verify a manuscript's references against PubMed, audit its citations, and
 prepare an EndNote library plus a Word copy whose citations EndNote can take over.
 
 Run:   streamlit run app.py
@@ -15,6 +15,7 @@ import pandas as pd
 import streamlit as st
 
 from refcheck import __version__
+from refcheck import examples
 from refcheck.annotate import detect_citation_forms, suggested_options
 from refcheck.config import load_settings
 from refcheck.extract import extract_references
@@ -28,7 +29,7 @@ from refcheck.roundtrip import validate_roundtrip
 from refcheck.sources import evidence_from_settings
 from refcheck.verify import STATUS_HELP, classify_all
 
-st.set_page_config(page_title="RefCheck", page_icon="📚", layout="wide")
+st.set_page_config(page_title="RefGuardian", page_icon="📚", layout="wide")
 ss = st.session_state
 EDIT_COLS = ["num", "authors", "title", "journal", "year", "volume", "issue", "pages", "doi", "pmid_hint", "text"]
 STATUS_ICON = {"AUTO_MATCH": "🟢 matched", "REVIEW": "🟡 check", "NO_MATCH": "🔴 no match",
@@ -89,7 +90,7 @@ def ilabel(status):
 with st.sidebar:
     if deployment == "hosted":
         st.warning("**Hosted copy.** Files you upload are sent to and processed on this server. "
-                   "For unpublished manuscripts, install RefCheck and run it on your own computer "
+                   "For unpublished manuscripts, install RefGuardian and run it on your own computer "
                    "(see docs/INSTALLATION.md).", icon="🌐")
     else:
         st.success("**Running on this computer.** Your file stays here. Only bibliographic search "
@@ -120,7 +121,7 @@ with st.sidebar:
             rw_path = st.text_input("Your own Retraction Watch CSV (optional, used as is)",
                                     value=settings.retraction_watch_csv,
                                     help="Path to retraction_watch.csv from your own clone of "
-                                         "gitlab.com/crossref/retraction-watch-data. Leave empty to let RefCheck "
+                                         "gitlab.com/crossref/retraction-watch-data. Leave empty to let RefGuardian "
                                          "keep its own copy up to date.")
             settings.retraction_watch_csv = rw_path.strip()
 
@@ -157,9 +158,9 @@ with st.sidebar:
             for k in list(ss.keys()):
                 del ss[k]
             st.rerun()
-    st.caption(f"RefCheck {__version__}")
+    st.caption(f"RefGuardian {__version__}")
 
-st.title("RefCheck")
+st.title("RefGuardian")
 st.caption("Extract references, verify each one in PubMed, audit the citations in your text, and prepare "
            "an EndNote library plus a Word copy whose citations EndNote can take over.")
 
@@ -168,11 +169,40 @@ st.subheader("1. Upload")
 up = st.file_uploader("Manuscript or reference list",
                       type=["docx", "doc", "odt", "rtf", "pdf", "txt", "md", "csv", "tsv", "xlsx",
                             "bib", "bbl", "tex"])
-if up is None:
+if up is not None:
+    ss.pop("example", None)
+    up_name, data = up.name, up.getvalue()
+else:
     st.info("Word gives the best result: citations in the text can then be audited and converted for EndNote.")
-    st.stop()
+    shown = examples.available()
+    if shown:
+        e1, e2 = st.columns([3, 1])
+        pick = e1.selectbox("Or try an example to see what the results look like", list(shown),
+                            index=list(shown).index(ss.example) if ss.get("example") in shown else 0)
+        e2.write("")
+        if e2.button("Load example", disabled=ss.get("example") == pick):
+            ss.example = pick
+            st.rerun()
+    if ss.get("example") not in shown:
+        st.stop()
+    up_name, data = examples.load(ss.example)
 
-data = up.getvalue()
+in_example = ss.get("example") is not None and up is None
+if in_example:
+    # Answers come from the recorded copy, offline: no email is needed and nothing is sent.
+    if not ss.get("example_cache"):
+        ss.example_cache = examples.replay_cache()
+    settings.cache_path, settings.offline = ss.example_cache, True
+    settings.sources = list(examples.recorded_sources())
+    settings.retraction_watch_csv = ""
+    email = examples.EXAMPLE_EMAIL
+    st.info(f"**Example: {ss.example}.** {examples.DESCRIPTION.get(up_name, '')} PubMed answers come from a "
+            f"copy recorded on {examples.recorded_date() or 'an earlier date'}, so nothing is sent over the "
+            "network and no email is needed. Extra checks: "
+            + ", ".join(examples.SOURCE_NAMES.get(x, x) for x in examples.recorded_sources())
+            + ". Click *Check all references in PubMed*. Upload your own file above to leave the example.",
+            icon="🧪")
+
 sig = hashlib.sha256(data).hexdigest() + "|" + heading
 if ss.get("sig") != sig:
     for k in ("extraction", "refs_df", "results", "outputs", "out_files", "match_sig", "review_sig",
@@ -180,7 +210,7 @@ if ss.get("sig") != sig:
         ss.pop(k, None)
     ss.sig = sig
     ss.input_sha = hashlib.sha256(data).hexdigest()
-    ss.input_name = safe_stem(up.name) + Path(up.name).suffix.lower()
+    ss.input_name = safe_stem(up_name) + Path(up_name).suffix.lower()
     ss.started = datetime.now(timezone.utc).isoformat(timespec="seconds")
     ss.forms, ss.suggest = None, dict(brackets=True, superscript=True, parentheses=False, glued=False)
     try:
@@ -394,7 +424,7 @@ with tab_one:
             st.markdown(f"- `{f['code']}` {f['detail']}  \n  <small>source: {f['source']}</small>",
                         unsafe_allow_html=False)
         if res.get("abstain"):
-            st.caption("RefCheck did not accept the best candidate automatically because: "
+            st.caption("RefGuardian did not accept the best candidate automatically because: "
                        + "; ".join(res["abstain"]))
 
         if chosen and chosen not in [c["pmid"] for c in cands]:
@@ -521,7 +551,8 @@ MIME = {".ris": "application/x-research-info-systems", ".xml": "application/xml"
 LABELS = [("EndNote import (.ris)", "ris"), ("Word copy for EndNote", "docx"),
           ("Integrity report (.html)", "html"), ("Report (.xlsx)", "xlsx"), ("Report (.csv)", "csv"),
           ("Integrity report (.json)", "json"), ("EndNote XML (.xml)", "endnote_xml"),
-          ("BibTeX (.bib)", "bib"), ("PMID list (.txt)", "pmids"), ("Everything (.zip)", "zip")]
+          ("BibTeX (.bib)", "bib"), ("PMID list (.txt)", "pmids"),
+          ("What was sent (.html)", "sent"), ("What was sent (.csv)", "sent_csv"), ("Everything (.zip)", "zip")]
 
 if st.button("Build files", type="primary"):
     overrides = dict(zip(ss.review_df["ref"], ss.review_df["use PMID"].fillna("").astype(str)))
@@ -593,13 +624,13 @@ if out:
                     + step_word + """
 4. In EndNote, search Keywords for `refcheck NO_MATCH` to find references that are not in PubMed.
 
-RefCheck does not change your EndNote library or run EndNote: it writes files that you import.
+RefGuardian does not change your EndNote library or run EndNote: it writes files that you import.
 """)
 
     # --------------------------------------------------------- step 5 -----
     if "docx" in ss.out_files:
         st.subheader("5. Check the result after EndNote (optional)")
-        st.caption("Upload the Word document after EndNote has updated the citations. RefCheck reads EndNote's "
+        st.caption("Upload the Word document after EndNote has updated the citations. RefGuardian reads EndNote's "
                    "citation fields and confirms that each one points to the reference it replaced.")
         fin = st.file_uploader("Document after EndNote update", type=["docx"], key="rt_up")
         if fin is not None:
@@ -627,7 +658,7 @@ RefCheck does not change your EndNote library or run EndNote: it writes files th
                     st.success(f"All {rt['expected_citations']} converted citations are live EndNote citations "
                                f"pointing to the expected references. The reports now include this check.")
                 else:
-                    st.error("The EndNote result does not match what RefCheck converted.")
+                    st.error("The EndNote result does not match what RefGuardian converted.")
                     if rt["leftover_temporary_citations"]:
                         st.write("Temporary citations EndNote did not resolve:",
                                  ", ".join(rt["leftover_temporary_citations"][:10]))

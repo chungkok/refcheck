@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start RefCheck in your browser (Linux, macOS, WSL).
+# Start RefGuardian in your browser (Linux, macOS, WSL).
 # First run: creates a private Python environment in .venv with the tested versions.
 set -euo pipefail
 cd "$(dirname "$0")"

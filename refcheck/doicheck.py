@@ -293,7 +293,7 @@ def doi_identity(ref: Dict[str, Any], rec: Optional[Dict[str, Any]], hits: Dict[
         linked = _related(owner, claimed, target_dois, crossref_target)
         out.append(_f("doi_is_related_version", "info" if linked else "minor",
                       f"DOI {ref['doi']} is {'a linked version' if linked else 'probably another version (preprint or published)'}"
-                      f" of the cited work: {_describe(owner)}", src if linked else src + " and RefCheck version rule"))
+                      f" of the cited work: {_describe(owner)}", src if linked else src + " and RefGuardian version rule"))
         return out, add, False
     if v == "unclear":
         out.append(_f("doi_owner_unclear", "minor", f"DOI {ref['doi']} is registered for {_describe(owner)}; "

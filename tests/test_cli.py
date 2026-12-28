@@ -25,7 +25,7 @@ def test_single_file_old_usage(tmp_path, monkeypatch, capsys):
     out = capsys.readouterr().out
     assert "Integrity:" in out and "Only bibliographic search terms and identifiers were sent" in out
     for suffix in ("_endnote.ris", "_endnote.xml", "_endnote_ready.docx", "_integrity_report.json",
-                   "_integrity_report.html", "_pubmed_report.xlsx", "_pmids.txt", "_refcheck.zip"):
+                   "_integrity_report.html", "_pubmed_report.xlsx", "_pmids.txt", "_refguardian.zip"):
         assert (tmp_path / "o" / f"ms{suffix}").exists(), suffix
 
 

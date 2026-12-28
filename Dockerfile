@@ -1,4 +1,4 @@
-# Local or institutional deployment of RefCheck.
+# Local or institutional deployment of RefGuardian.
 #   docker build -t refcheck .
 #   docker run --rm -p 127.0.0.1:8501:8501 -e REFCHECK_DEPLOYMENT=local refcheck
 # Binding to 127.0.0.1 keeps the app reachable from this computer only.
@@ -13,6 +13,7 @@ COPY requirements-lock.txt ./
 RUN pip install -r requirements-lock.txt
 COPY --chown=refcheck:refcheck refcheck ./refcheck
 COPY --chown=refcheck:refcheck app.py refcheck_cli.py ./
+COPY --chown=refcheck:refcheck examples ./examples
 COPY --chown=refcheck:refcheck .streamlit ./.streamlit
 
 USER refcheck

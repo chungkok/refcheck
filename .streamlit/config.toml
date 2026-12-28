@@ -1,4 +1,4 @@
-# RefCheck Streamlit settings (privacy related choices are explained in docs/PRIVACY.md)
+# RefGuardian Streamlit settings (privacy related choices are explained in docs/PRIVACY.md)
 [browser]
 gatherUsageStats = false        # Streamlit's own usage statistics: off
 

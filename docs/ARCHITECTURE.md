@@ -1,6 +1,6 @@
 # Architecture
 
-RefCheck 2.0 is a Python package (`refcheck/`) with two front ends that share one pipeline:
+RefGuardian 2.0 is a Python package (`refcheck/`) with two front ends that share one pipeline:
 the Streamlit app (`app.py`) and the command line (`refcheck_cli.py`). The benchmark and
 validation scripts are kept in a separate validation package and use the same package.
 
@@ -143,7 +143,7 @@ be run after the code freeze.
 | Scanned PDFs (no text layer) | not supported: stops with a message to run OCR first | OCR is planned |
 | Staged PubMed search, scoring, abstention | implemented | all results above |
 | References without a title, or given only by DOI or PMID | implemented (matched only when every field given agrees) | mock manuscripts; 800 case benchmark category 15 |
-| Calibrated thresholds | not adopted | the hand set points (RefCheck 1.x) are kept; weights fitted on labelled data can be used with `--scoring evidence`; thresholds are scores, not probabilities |
+| Calibrated thresholds | not adopted | the hand set points (RefGuardian 1.x) are kept; weights fitted on labelled data can be used with `--scoring evidence`; thresholds are scores, not probabilities |
 | Retry, back off, typed errors, rate limit, cache, offline mode | implemented | live throttling and network cut tests |
 | Secondary evidence: Crossref, OpenAlex, doi.org, Unpaywall | implemented | live services suite; live runs |
 | Local Retraction Watch CSV, updated from GitLab when it changes | implemented | live services suite (download, then skip when unchanged) |

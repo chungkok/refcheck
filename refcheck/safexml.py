@@ -1,4 +1,4 @@
-"""XML parsing for content RefCheck did not create (uploaded Word files, NCBI and
+"""XML parsing for content RefGuardian did not create (uploaded Word files, NCBI and
 GROBID answers). Uses defusedxml when installed; otherwise the standard library
 parser. Either way an inline DTD or an entity declaration is refused first, which blocks
 entity expansion and external entity attacks; a DOCTYPE naming an external DTD only (as

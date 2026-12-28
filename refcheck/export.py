@@ -488,7 +488,7 @@ def write_endnote_xml(records, path):
 
 def change_report(citation_log, before_structure=None, after_structure=None, removed_reflist_paras=0,
                   removed_reflist_tables=0, removed_reflist_fields=None):
-    """Every change RefCheck made to the Word copy, and a structural comparison."""
+    """Every change RefGuardian made to the Word copy, and a structural comparison."""
     changes = [dict(location=e.get("location", "body"), paragraph=e["paragraph"], form=e.get("form", ""),
                     before=e["original"], after=e["replaced_with"] or e["original"],
                     changed=bool(e["replaced_with"]), references=e["refs"],

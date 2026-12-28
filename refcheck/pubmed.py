@@ -34,7 +34,7 @@ from .textutil import (clean_text, compact, extract_year, first_author_surname,
 log = logging.getLogger("refcheck.pubmed")
 
 NCBI = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
-TOOL = "refcheck"
+TOOL = "refguardian"
 
 # Kept for backward compatibility; the live values come from Settings.
 AUTO_SCORE = 86

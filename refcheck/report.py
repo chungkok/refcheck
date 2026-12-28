@@ -99,7 +99,7 @@ def build_report(*, input_name: str, input_sha256: str, started: str, refs: List
         ))
     return dict(
         report_format="refcheck-report/1",
-        software=dict(name="RefCheck", version=__version__, algorithm=ALGORITHM_VERSION,
+        software=dict(name="RefGuardian", version=__version__, algorithm=ALGORITHM_VERSION,
                       python=platform.python_version()),
         run=dict(started=started, finished=datetime.now(timezone.utc).isoformat(timespec="seconds"),
                  deployment=deployment),
@@ -160,9 +160,9 @@ def _e(x) -> str:
 def write_html(report: Dict[str, Any], path) -> None:
     r = report
     h = [f"<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' "
-         f"content='width=device-width,initial-scale=1'><title>RefCheck report</title><style>{_CSS}</style></head><body>"]
-    h.append(f"<h1>RefCheck integrity report</h1><div class='mute'>{_e(r['input']['name'])} · "
-             f"{r['input']['references']} references · generated {_e(r['run']['finished'])} · RefCheck "
+         f"content='width=device-width,initial-scale=1'><title>RefGuardian report</title><style>{_CSS}</style></head><body>"]
+    h.append(f"<h1>RefGuardian integrity report</h1><div class='mute'>{_e(r['input']['name'])} · "
+             f"{r['input']['references']} references · generated {_e(r['run']['finished'])} · RefGuardian "
              f"{_e(r['software']['version'])} ({_e(r['software']['algorithm'])})</div>")
     h.append("<h2>Summary</h2><table><tr><th>Integrity status</th><th>References</th><th>Meaning</th></tr>")
     for st, n in r["summary"]["integrity"].items():

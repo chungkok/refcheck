@@ -1,5 +1,5 @@
 @echo off
-REM Start RefCheck in your browser (Windows).
+REM Start RefGuardian in your browser (Windows).
 REM First run: creates a private Python environment in .venv with the tested versions.
 cd /d "%~dp0"
 if not exist ".venv\Scripts\python.exe" (

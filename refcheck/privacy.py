@@ -3,7 +3,7 @@
 Design rule: a manuscript is written to disk only inside ``workspace()``, which
 removes the folder in a ``finally`` block, so files do not outlive the step that
 needs them even when that step fails. Deleting a file removes it from the file
-system; RefCheck makes no claim about recovery from disk blocks (SSD wear
+system; RefGuardian makes no claim about recovery from disk blocks (SSD wear
 levelling, snapshots and cloud storage are outside its control).
 """
 
@@ -26,7 +26,7 @@ TRANSMITTED = [
     ("PubMed ECitMatch", "eutils.ncbi.nlm.nih.gov", "journal | year | volume | first page | first author"),
     ("PubMed EFetch", "eutils.ncbi.nlm.nih.gov", "PMIDs only"),
     ("NLM Catalog ESearch (optional)", "eutils.ncbi.nlm.nih.gov", "journal abbreviation or ISSN"),
-    ("All NCBI requests", "eutils.ncbi.nlm.nih.gov", "tool name 'refcheck', your contact email, and your "
+    ("All NCBI requests", "eutils.ncbi.nlm.nih.gov", "tool name 'refguardian', your contact email, and your "
      "API key if you entered one (NCBI requires the email)"),
     ("Crossref (optional)", "api.crossref.org", "a DOI; for a reference not found in PubMed, its title, "
      "first author, journal and year; your email as the polite pool contact"),
@@ -40,7 +40,7 @@ TRANSMITTED = [
      "the references are then checked against it on this computer"),
 ]
 NEVER_SENT = ("manuscript body text, figure legends, tables, footnotes, abstracts you wrote, "
-              "file names, and the reference list as a whole. RefCheck calls no AI service.")
+              "file names, and the reference list as a whole. RefGuardian calls no AI service.")
 
 
 def safe_stem(name: str, default: str = "manuscript") -> str:

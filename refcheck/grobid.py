@@ -5,9 +5,9 @@ Start it locally, for example:
     docker run --rm -p 127.0.0.1:8070:8070 grobid/grobid:0.8.1
 then run  refcheck_cli.py paper.pdf --grobid http://localhost:8070 ...
 
-The PDF is posted to that server. RefCheck refuses a server that is not on this
+The PDF is posted to that server. RefGuardian refuses a server that is not on this
 computer unless allow_remote=True, so a manuscript is not sent elsewhere by accident.
-Without GROBID, RefCheck reads the PDF text layer itself (pypdf).
+Without GROBID, RefGuardian reads the PDF text layer itself (pypdf).
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ def _t(el) -> str:
 
 
 def parse_tei(tei_xml: str) -> List[Dict[str, Any]]:
-    """GROBID TEI <listBibl> -> RefCheck reference dicts (same keys as the text parser)."""
+    """GROBID TEI <listBibl> -> RefGuardian reference dicts (same keys as the text parser)."""
     from .extract import _blank, field_confidence
     root = ET.fromstring(tei_xml)
     out = []

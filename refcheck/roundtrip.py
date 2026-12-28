@@ -3,10 +3,10 @@
 The user imports the RIS file into EndNote, opens the Word copy, runs
 "Update Citations and Bibliography", saves, and uploads that final document here.
 This module reads the EndNote fields EndNote wrote, identifies the records each
-citation points to (by Label, which RefCheck sets to the manuscript reference
-number, then PMID, then title), and compares them with what RefCheck inserted.
+citation points to (by Label, which RefGuardian sets to the manuscript reference
+number, then PMID, then title), and compares them with what RefGuardian inserted.
 
-RefCheck never edits an EndNote library and never drives EndNote itself. This check
+RefGuardian never edits an EndNote library and never drives EndNote itself. This check
 only reads the document EndNote produced.
 """
 
@@ -132,10 +132,10 @@ def _ref_for_cite(cite, refs_by_num, pmid_to_refs, records_by_ref):
 def validate_roundtrip(final_docx, refs: List[Dict[str, Any]], citation_log: List[Dict[str, Any]],
                        decisions: Dict[int, Tuple[str, str]], records: Optional[Dict[str, Dict]] = None,
                        preexisting: int = 0) -> Dict[str, Any]:
-    """Compare EndNote's citations in the final document with RefCheck's conversions.
+    """Compare EndNote's citations in the final document with RefGuardian's conversions.
 
     preexisting: number of EndNote citation fields already in the original manuscript
-    (RefCheck left them alone, so they are not counted as unexpected)."""
+    (RefGuardian left them alone, so they are not counted as unexpected)."""
     records = records or {}
     cits, counts, leftovers = endnote_citations(final_docx)
     refs_by_num = {r["num"]: r for r in refs}
@@ -146,7 +146,7 @@ def validate_roundtrip(final_docx, refs: List[Dict[str, Any]], citation_log: Lis
     titles = {n: (records.get(decisions.get(n, ("", ""))[0], {}).get("title") or r.get("title", ""))
               for n, r in refs_by_num.items()}
 
-    # what RefCheck inserted, as a multiset of sorted reference sets
+    # what RefGuardian inserted, as a multiset of sorted reference sets
     expected = Counter(tuple(sorted(set(int(x) for x in e["refs"].split(",") if x)))
                        for e in citation_log if e.get("replaced_with"))
     found, problems = Counter(), []

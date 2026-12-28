@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Command line version of RefCheck.
+"""Command line version of RefGuardian.
 
 Examples
     python refcheck_cli.py manuscript.docx --email you@example.org
@@ -156,8 +156,8 @@ def main(argv=None):
                          "nlmcatalog, doaj, unpaywall, retractionwatch (default: all; 'none' for PubMed only)")
     ap.add_argument("--no-extra", action="store_true", help="PubMed only (same as --sources none)")
     ap.add_argument("--rw-csv", metavar="CSV", help="your own Retraction Watch CSV, used as is (no update)")
-    ap.add_argument("--rw-dir", metavar="DIR", help="folder for the Retraction Watch copy that RefCheck updates "
-                                                    "each run (default: the RefCheck cache folder)")
+    ap.add_argument("--rw-dir", metavar="DIR", help="folder for the Retraction Watch copy that RefGuardian updates "
+                                                    "each run (default: the RefGuardian cache folder)")
     ap.add_argument("--scoring", choices=["points", "evidence"],
                     help="candidate scoring: points (hand set, default) or evidence (fitted weights, needs --weights)")
     ap.add_argument("--weights", metavar="JSON", help="weights file fitted on labelled references (for --scoring evidence)")

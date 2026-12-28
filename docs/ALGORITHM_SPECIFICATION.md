@@ -55,7 +55,7 @@ After each step new candidates are fetched (EFetch, batched to 150) and every ca
 The search stops early when `decide` returns AUTO_MATCH (`early-stop`). At most 40 candidates are
 considered per reference.
 
-**Two scorings.** `Settings.scoring` selects `points` (default, the hand set values of RefCheck
+**Two scorings.** `Settings.scoring` selects `points` (default, the hand set values of RefGuardian
 1.x below) or `evidence` (weights estimated from labelled data, next paragraph). Both use the
 same field comparisons. `evidence.compare_fields` records one level per field for every
 candidate retrieved, in both scorings, and `points_from_levels` rebuilds the points from those
@@ -117,7 +117,7 @@ both scorings. The weights file records the weights, intervals, m, u, counts, pr
 calibration, thresholds and the data it was fitted on.
 
 **Decision with abstention** (`decide`). Points: provisional thresholds `auto_score = 86`,
-`review_score = 70`, `min_gap = 5` (RefCheck 1.x values, recorded as `threshold_source`).
+`review_score = 70`, `min_gap = 5` (RefGuardian 1.x values, recorded as `threshold_source`).
 Evidence: probability thresholds from the weights file, by default automatic at p ≥ 0.99 with a
 lead of at least 3.32 bits (10 times the odds) over the runner up, and review at p ≥ 0.80.
 
@@ -299,7 +299,7 @@ work as retracted.
 
 **The fabrication pattern.** For an unmatched reference with `doi_mismatch`, when the cited work
 was also not found by the title searches (`not_found_in_any_source`, or with PubMed only the
-`not_found` finding), RefCheck adds `doi_other_work_cited_not_found` (major): "the DOI belongs to
+`not_found` finding), RefGuardian adds `doi_other_work_cited_not_found` (major): "the DOI belongs to
 another work and the cited work was not found in <sources>". The status stays DOI_MISMATCH. The
 finding describes the evidence; it does not say the reference is fabricated.
 
@@ -345,7 +345,7 @@ the same content with `label` and `accession-num` fields.
 where `R` is the record's position in the RIS file plus `record_start − 1`. This equals EndNote's
 record number only when the file is imported into an empty library, which is why that is the
 documented route. Without record numbers the citation is `{Author, Year}` and EndNote asks when
-several records fit. RefCheck never edits an EndNote library and never runs EndNote. The Word copy
+several records fit. RefGuardian never edits an EndNote library and never runs EndNote. The Word copy
 contains plain text until the user runs *Update Citations and Bibliography*.
 
 **Structure check.** Paragraph, table, image, section, footnote, endnote, equation and field
@@ -356,7 +356,7 @@ of reference list paragraphs removed.
 complex fields with `ADDIN EN.CITE` (inline XML) or `EN.CITE.DATA` (base64 field data) are read in
 body, footnotes and endnotes. Each `Cite` is mapped to manuscript numbers by its record Label,
 then by PMID (`accession-num`), then by title similarity ≥ 0.9. The multiset of cited records is
-compared with the multiset RefCheck converted (by record, so duplicates collapse). Fields already
+compared with the multiset RefGuardian converted (by record, so duplicates collapse). Fields already
 present in the original are allowed for. Leftover temporary citations, missing, unexpected and
 unidentifiable citations are reported. The check is OK only if all four lists are empty.
 

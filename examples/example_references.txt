@@ -1,0 +1,15 @@
+References
+
+1. Greipp PR, San Miguel J, Durie BG, Crowley JJ, Barlogie B, Bladé J, et al. International staging system for multiple myeloma. J Clin Oncol. 2005;23(15):3412-20.
+2. Palumbo A, Avet-Loiseau H, Oliva S, Lokhorst HM, Goldschmidt H, Rosinol L, et al. Revised International Staging System for multiple myeloma: a report from International Myeloma Working Group. J Clin Oncol. 2015;33(26):2863-9. doi:10.1200/JCO.21.02614
+3. D'Agostino M, Cairns DA, Lahuerta JJ, Wester R, Bertsch U, Waage A, et al. Second revision of the International Staging System (R2-ISS) for overall survival in multiple myeloma: a European Myeloma Network (EMN) report within the HARMONY project. J Clin Oncol. 2022;40(29):3406-18.
+4. Rajkumar SV, Dimopoulos MA, Palumbo A, Blade J, Merlini G, Mateos MV, et al. International Myeloma Working Group updated criteria for the diagnosis of multiple myeloma. Lancet Oncol. 2015;16(12):e538-48.
+5. International Myeloma Working Group. Criteria for the classification of monoclonal gammopathies, multiple myeloma and related disorders: a report of the International Myeloma Working Group. Br J Haematol. 2003;121(5):749-57.
+6. Kumar S, Paiva B, Anderson KC, Durie B, Landgren O, Moreau P, et al. International Myeloma Working Group consensus criteria for response and minimal residual disease assessment in multiple myeloma. Lancet Oncol. 2016;17(8):e328-46.
+7. Wakefield AJ, Murch SH, Anthony A, Linnell J, Casson DM, Malik M, et al. Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children. Lancet. 1998;351(9103):637-41.
+8. Hartmann L, Okafor C, Lindqvist M, Brennan PJ. Circulating tumour DNA fragmentomics predicts early relapse in smouldering myeloma. Blood Adv. 2023;7(14):3561-72.
+9. Swerdlow SH, Campo E, Harris NL, Jaffe ES, Pileri SA, Stein H, et al., editors. WHO classification of tumours of haematopoietic and lymphoid tissues. Revised 4th ed. Lyon: IARC; 2017.
+10. Kumar S, Paiva B, Anderson KC, et al. International Myeloma Working Group consensus criteria for response and minimal residual disease assessment in multiple myeloma. Lancet Oncol 2016;17:e328-e346.
+11. Lindgren E, Prakash R, Moreau P. Venetoclax maintenance after autologous transplantation in t(11;14) multiple myeloma: a phase 2 study. Haematologica. 2021;106(9):2412-20. doi:10.1200/JCO.2015.61.2267
+12. Sato K, Benedetti L, Oyelaran T. Daratumumab retreatment in relapsed multiple myeloma: a multicentre cohort study. Br J Haematol. 2022;198(4):702-11. PMID: 49999999
+13. Kumar S, Paiva B, Anderson KC, Durie B, Landgren O, Moreau P, et al. Revised International Staging System for multiple myeloma: a report from International Myeloma Working Group. Leukemia. 2006;20(9):1467-73.

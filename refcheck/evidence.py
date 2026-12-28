@@ -14,7 +14,7 @@ and weighs 0. The weights, their intervals, the prior and the calibration come f
 weights file fitted on labelled references; nothing here is chosen by hand.
 
 compare_fields uses exactly the comparisons of pubmed.score_candidate, so the hand set
-points of RefCheck 1.x can be rebuilt from the recorded levels (points_from_levels) and
+points of RefGuardian 1.x can be rebuilt from the recorded levels (points_from_levels) and
 the two scoring methods can be compared on the same candidates.
 """
 from __future__ import annotations
@@ -92,7 +92,7 @@ _POINTS = {"title": {"t98": 60, "t94": 54, "t88": 46, "t80": 34, "w75": 30, "w60
 
 
 def points_from_levels(lv: Dict[str, str]) -> int:
-    """The hand set points of RefCheck 1.x (pubmed.score_candidate), rebuilt from levels."""
+    """The hand set points of RefGuardian 1.x (pubmed.score_candidate), rebuilt from levels."""
     if lv["title"] == "low":
         if lv["doi"] != "agree" and lv["pmid"] != "agree":
             return 0
@@ -107,7 +107,7 @@ class WeightModel:
 
     def __init__(self, data: Dict[str, Any], source: str = ""):
         if data.get("format") != "refcheck-weights/1":
-            raise ValueError("not a RefCheck weights file (format refcheck-weights/1)")
+            raise ValueError("not a RefGuardian weights file (format refcheck-weights/1)")
         self.data, self.source = data, source
         self.weights = data["weights"]
         self.prior = float(data["prior_log2_odds"])

@@ -1,4 +1,4 @@
-"""Regression tests for problems found by stress testing RefCheck with mock and real manuscripts.
+"""Regression tests for problems found by stress testing RefGuardian with mock and real manuscripts.
 They need only the package and tests/data."""
 import sys
 from pathlib import Path

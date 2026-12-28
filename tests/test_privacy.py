@@ -111,7 +111,7 @@ def test_safe_xml_fallback_without_defusedxml(monkeypatch):
 
 
 def test_safe_xml_accepts_real_ncbi_answers_and_refuses_attacks(monkeypatch):
-    """Every NCBI E-utilities answer opens with a DOCTYPE naming a web DTD. RefCheck 2.0 dev
+    """Every NCBI E-utilities answer opens with a DOCTYPE naming a web DTD. RefGuardian 2.0 dev
     refused these and so every live PubMed check failed; the mock PubMed now sends them too."""
     from refcheck import safexml
     real = ['<?xml version="1.0" encoding="UTF-8" ?>\n<!DOCTYPE eSearchResult PUBLIC "-//NLM//DTD esearch 20060628//EN" '
